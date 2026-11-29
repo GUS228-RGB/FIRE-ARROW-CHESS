@@ -1,0 +1,9 @@
+# Render (plano gratuito): "New + > Blueprint" apontando para este repositório.
+services:
+  - type: web
+    name: maria-open-chess-relay
+    runtime: docker
+    dockerfilePath: ./relay/Dockerfile
+    dockerContext: ./relay
+    plan: free
+    healthCheckPath: /healthz

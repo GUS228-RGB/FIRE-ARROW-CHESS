@@ -1,0 +1,27 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Dados gerados em tempo de execução (nunca versionar: contêm tokens em hash, logs e banco do torneio)
+*.db
+*.db-shm
+*.db-wal
+logs/
+torneios/
+*_resultados.txt
+
+# Android (o Gradle gera os assets a partir de apps/chess/web, src e packages/shared)
+apps/chess/android/.gradle/
+apps/chess/android/build/
+apps/chess/android/app/build/
+apps/chess/android/app/src/main/assets/
+apps/chess/android/local.properties
+*.apk
+*.aab
+*.iml
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

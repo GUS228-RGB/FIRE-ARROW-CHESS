@@ -1,0 +1,13 @@
+{
+  "name": "maria-open-shared",
+  "version": "0.3.1",
+  "description": "Protocolo compartilhado v1 e descoberta LAN do MARIA OPEN",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test \"test/*.test.js\""
+  }
+}

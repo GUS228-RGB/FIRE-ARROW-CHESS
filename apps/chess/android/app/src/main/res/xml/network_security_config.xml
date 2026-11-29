@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MARIA OPEN CHESS (cliente). O participante conecta com ws:// ao IP do servidor na rede local, e IPs
+  privados não têm um domínio fixo que possa ser listado. Por isso o tráfego sem TLS é liberado de forma geral.
+  Consequência: o tráfego na rede local (sem TLS) é visível a quem estiver nela. Os dados sensíveis são
+  limitados ao token temporário; a conexão pela internet usa WSS pelo relay. Ver docs/SEGURANCA.md.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
