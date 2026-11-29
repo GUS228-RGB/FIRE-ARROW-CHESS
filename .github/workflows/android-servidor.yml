@@ -1,0 +1,58 @@
+# Gera o APK de depuração do MARIA OPEN SERVER a partir do zip na raiz do repositório
+name: Android servidor (APK de depuração)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair o zip e localizar o projeto
+        run: |
+          Z=$(ls ./maria-open-*completo*.zip 2>/dev/null | head -1)
+          if [ -n "$Z" ]; then
+            echo "Extraindo $Z"
+            mkdir -p _proj && unzip -q -o "$Z" -d _proj
+          fi
+          P=$(find . -path '*/apps/server/android/scripts/prepare.js' -not -path '*/node_modules/*' | head -1)
+          if [ -z "$P" ]; then
+            echo "ERRO: não encontrei apps/server/android. Envie maria-open-0.3.1-completo.zip para a raiz do repositório. Arquivos:"
+            find . -maxdepth 3 -not -path './.git/*' | head -60
+            exit 1
+          fi
+          ROOT=$(cd "$(dirname "$P")/../../../.." && pwd)
+          echo "Projeto em: $ROOT"
+          ls "$ROOT" "$ROOT/apps/server"
+          echo "ROOT=$ROOT" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Android SDK (licenças e componentes)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0" "cmake;3.22.1" "ndk;27.0.12077973"
+      - name: Testes do servidor e do pacote compartilhado
+        run: |
+          (cd "$ROOT/apps/server" && npm test)
+          (cd "$ROOT/packages/shared" && node --test test/*.test.js)
+      - name: Baixar libnode e sql.js
+        working-directory: ${{ env.ROOT }}/apps/server
+        run: node android/scripts/prepare.js
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar o APK (debug)
+        working-directory: ${{ env.ROOT }}/apps/server/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maria-open-server-apk
+          path: ${{ env.ROOT }}/apps/server/android/app/build/outputs/apk/debug/app-debug.apk
+          
