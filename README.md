@@ -1,10 +1,5 @@
 # MARIA OPEN — ecossistema de torneios de xadrez (versão 0.3.7)
 
-Dois aplicativos independentes, que funcionam sozinhos e juntos:
-
-- **MARIA OPEN SERVER** (`apps/server`): transforma um computador ou celular em servidor de **torneios**.
-- **MARIA OPEN CHESS** (`apps/chess`): cliente para participar dos torneios.
-
 Regras do projeto: não há salas livres, partidas avulsas nem desafios independentes. Toda partida pertence a um torneio e a um confronto. Não há cadastro nem contas: o participante informa nome e rating.
 
 ## Estrutura
