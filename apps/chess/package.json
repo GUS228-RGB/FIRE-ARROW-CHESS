@@ -1,0 +1,9 @@
+{
+  "name": "maria-open-chess",
+  "version": "0.3.7",
+  "description": "MARIA OPEN CHESS — cliente para torneios (sem salas livres, sem partidas avulsas)",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": { "test": "node --no-warnings --test --test-force-exit test/*.test.js" }
+}

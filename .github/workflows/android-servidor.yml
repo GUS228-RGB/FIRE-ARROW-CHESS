@@ -1,0 +1,40 @@
+# Gera o APK de depuração do MARIA OPEN SERVER (hospeda torneios no Android, Node.js embutido)
+name: Android servidor (APK de depuração)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      ROOT: apps/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Android SDK (licenças e componentes)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0" "cmake;3.22.1" "ndk;27.0.12077973"
+      - name: Testes do servidor e do pacote compartilhado
+        run: |
+          (cd apps/server && npm test)
+          (cd packages/shared && node --test test/*.test.js)
+      - name: Baixar libnode e sql.js
+        working-directory: apps/server
+        run: node android/scripts/prepare.js
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar o APK (debug)
+        working-directory: apps/server/android
+        run: ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maria-open-server-apk
+          path: apps/server/android/app/build/outputs/apk/debug/app-debug.apk

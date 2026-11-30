@@ -1,0 +1,11 @@
+{
+  "name": "maria-open-server",
+  "version": "0.3.7",
+  "description": "MARIA OPEN SERVER — hospeda torneios de xadrez (sem partidas avulsas)",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.js"
+  }
+}

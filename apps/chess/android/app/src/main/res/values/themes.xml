@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema sem dependência de AppCompat: a interface toda é a WebView. -->
+    <style name="Theme.MariaOpenChess" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#14171C</item>
+        <item name="android:navigationBarColor">#14171C</item>
+        <item name="android:windowBackground">#14171C</item>
+    </style>
+</resources>
