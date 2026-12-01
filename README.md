@@ -34,6 +34,26 @@ Os resultados atuais estão em `docs/STATUS.md`.
 - `docs/STATUS.md` — estado atual, testes e pendências.
 - `docs/ANALISE.md` — análise do código original.
 
+
+Baixe os arquivos da release do GitHub e siga os passos do seu sistema.
+
+Linux
+
+No terminal, dentro da pasta onde baixou o arquivo:
+
+tar xzf maria-open-0.3.7-linux-x64.tar.gz
+cd maria-open-0.3.7-linux-x64
+./maria-server host
+
+Para parar o servidor, aperte Ctrl+C.
+
+Windows
+
+Extraia o maria-open-0.3.7-windows-x64.zip (botão direito → Extrair tudo).
+Entre na pasta extraída.
+Dê dois cliques em Abrir MARIA OPEN SERVER.cmd. Abre a tela gráfica para criar e iniciar o torneio.
+
+Se o Windows mostrar um aviso de "computador protegido", clique em "Mais informações" e depois em "Executar assim mesmo". Os outros lançadores são o maria-server.cmd (terminal) e o maria-chess.cmd (cliente de quem joga).
 ## Documentos desta versão
 - `INSTRUCOES.md` — como rodar no Linux e Windows, como compilar o APK no Android Studio e como conectar o cliente ao servidor.
-- `CHANGELOG.md` — o que mudou desde a 0.3.0.
+- `CHANGELOG.md` — o que mudou desde a 
