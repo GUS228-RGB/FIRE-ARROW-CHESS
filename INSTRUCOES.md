@@ -1,4 +1,4 @@
-# Instruções — MARIA OPEN 0.3.7
+# Instruções — FIRE ARROW
 
 Requisito em Linux e Windows: **Node.js 22.5 ou superior** (https://nodejs.org/). Não usa Termux.
 
