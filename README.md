@@ -18,7 +18,7 @@ Permite hospedar torneios, conectar jogadores pela rede local e possui arquitetu
 - **Análise visual do tabuleiro:** premoves, setas, marcação de casas e animações.
 - **Fotos de perfil:** personalização da identidade dos participantes.
 - **Exportação:** salvamento de partidas em PGN e resultados em TXT.
-- **Segurança:** validação de lances no servidor, proteção de tokens e limites de conexões e mensagens.
+- **Segurança:** validação de lances no servidor, proteção de tokens e limites de conexões.
 
 ## Plataformas
 
